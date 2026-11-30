@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets'
+import type { UnitPhoto } from '../data/unit-photos'
+import type { Unit } from '../types/business'
+import { unitPath } from '../utils/unit-links'
+import HomeIcon from './HomeIcon.astro'
+import UnitAddress from './UnitAddress.astro'
+import UnitContact from './UnitContact.astro'
+
+interface Props {
+  unit: Unit
+  photo?: UnitPhoto
+}
+
+const { unit, photo } = Astro.props
+---
+
+<article class:list={['home-unit-card', { 'home-unit-with-photo': photo }]}>
+  {photo && (
+    <a
+      tabindex="0"
+      class="home-unit-photo"
+      href={unitPath(unit)}
+      aria-label={`Foto da unidade de ${unit.city}`}
+    >
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        width={480}
+        widths={[320, 480, 640]}
+        sizes="(max-width: 448px) 90vw, (max-width: 656px) 40vw, (max-width: 1120px) 20vw, 15vw"
+        format="webp"
+        style={{ objectPosition: photo.cardPosition }}
+      />
+    </a>
+  )}
+  <div class="home-unit-content">
+    <h3>
+      <HomeIcon name="pin" />
+      <a tabindex="0" href={unitPath(unit)}>
+        {unit.city}
+      </a>
+    </h3>
+    <UnitAddress {unit} />
+    <UnitContact {unit} compact />
+  </div>
+</article>

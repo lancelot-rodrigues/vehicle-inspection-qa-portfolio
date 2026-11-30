@@ -1,0 +1,41 @@
+---
+import type { Unit } from '../types/business'
+import { googleMapsUrl, whatsappUrl } from '../utils/unit-links'
+import HomeIcon from './HomeIcon.astro'
+
+interface Props {
+  unit: Unit
+  compact?: boolean
+}
+
+const { unit, compact = false } = Astro.props
+---
+
+<div class={compact ? 'home-unit-actions' : 'unit-contact'}>
+  <a
+    tabindex="0"
+    href={whatsappUrl(unit)}
+    target="_blank"
+    rel="noopener"
+    class="site-button site-button-whatsapp"
+    aria-label={`WhatsApp ${unit.whatsappNumber} — ${unit.city}`}
+  >
+    <HomeIcon name="whatsapp" />
+    {!compact && 'WhatsApp '}
+    {unit.whatsappNumber}
+  </a>
+  <a
+    tabindex="0"
+    href={googleMapsUrl(unit)}
+    target="_blank"
+    rel="noopener"
+    class:list={[
+      'site-button',
+      compact ? 'site-button-outline' : 'site-button-secondary',
+    ]}
+    aria-label={`Ver no Google Maps — ${unit.city}`}
+  >
+    <HomeIcon name="pin" />
+    Ver no Google Maps
+  </a>
+</div>

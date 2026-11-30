@@ -1,0 +1,36 @@
+---
+import type { ServicePrice } from '../types/business'
+
+interface Props {
+  price: ServicePrice
+}
+
+const { price } = Astro.props
+const amount = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: price.currency,
+}).format(price.amount)
+const label =
+  price.kind === 'regulated'
+    ? `Valor regulamentado pelo Detran-SP · ${price.year}`
+    : price.kind === 'starting-from'
+      ? 'A partir de'
+      : 'Preço fixo'
+---
+
+<div
+  class:list={[
+    'service-price',
+    { 'service-price-regulated': price.kind === 'regulated' },
+  ]}
+>
+  <p class="service-price-label">{label}</p>
+  <p class="service-price-value">
+    <strong>{amount}</strong>
+  </p>
+  <p>
+    {price.notes}
+    {price.kind === 'regulated' && ` Use ${price.paymentMethod}.`}
+  </p>
+  <slot />
+</div>

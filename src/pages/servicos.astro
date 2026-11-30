@@ -1,0 +1,61 @@
+---
+import HomeIcon from '../components/HomeIcon.astro'
+import SafetyInspectionGuide from '../components/SafetyInspectionGuide.astro'
+import ServicePrice from '../components/ServicePrice.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { safetyInspection } from '../data/safety-inspection'
+import { services } from '../data/services'
+---
+
+<BaseLayout
+  heading="Serviços"
+  introIcon="car"
+  intro="Conheça as opções de vistoria e pesquisa veicular da Via Exemplo e fale com a unidade de sua preferência."
+>
+  <ul class="site-service-grid">
+    {services.map((service) => (
+      <li
+        id={service.slug}
+        class="site-panel site-service-card anchor-highlight"
+        tabindex="-1"
+        aria-labelledby={`${service.slug}-titulo`}
+      >
+        <span class="service-icon">
+          <HomeIcon name={service.icon} />
+        </span>
+        <h2 id={`${service.slug}-titulo`}>{service.name}</h2>
+        <p>
+          {service.description}{' '}
+          {service.scope === 'detran-sp'
+            ? 'É o único serviço da Via Exemplo vinculado ao Detran-SP.'
+            : 'É um serviço complementar e independente.'}
+        </p>
+        <p>
+          <strong>Finalidade</strong>
+          <br />
+          {service.purpose}
+        </p>
+        <ServicePrice price={service.commercial}>
+          {service.scope === 'detran-sp' && (
+            <a
+              class="service-payment-link"
+              tabindex="0"
+              href={`#${safetyInspection.paymentAnchor}`}
+            >
+              Veja como pagar e obter o token
+            </a>
+          )}
+        </ServicePrice>
+        <a
+          tabindex="0"
+          class="site-button site-button-blue"
+          href="/contato#whatsapp"
+          aria-label={`Atendimento pelo WhatsApp sobre ${service.name}`}
+        >
+          <HomeIcon name="whatsapp" /> Atendimento pelo WhatsApp
+        </a>
+      </li>
+    ))}
+  </ul>
+  <SafetyInspectionGuide />
+</BaseLayout>

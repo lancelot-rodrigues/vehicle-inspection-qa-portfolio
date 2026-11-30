@@ -1,0 +1,182 @@
+---
+import { getImage, Image } from 'astro:assets'
+import logo from '../assets/demo-logo.jpeg'
+import HomeIcon from '../components/HomeIcon.astro'
+import NavigationLinks from '../components/NavigationLinks.astro'
+import { company } from '../data/company'
+import { absolutePageUrl, canIndex, pageSeo } from '../data/seo'
+import { structuredData } from '../data/structured-data'
+import '../styles/global.css'
+import '../styles/site.css'
+
+interface Props {
+  heading: string
+  intro?: string
+  introIcon?: 'car' | 'people' | 'pin' | 'help' | 'whatsapp' | 'search'
+  home?: boolean
+}
+
+const { heading, intro, introIcon, home = false } = Astro.props
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/'
+const seo = pageSeo(currentPath)
+const title = seo?.title ?? `${heading} | ${company.name}`
+const description = seo?.description ?? intro
+const canonical =
+  seo && Astro.site ? absolutePageUrl(Astro.site, currentPath) : undefined
+const graph = structuredData(currentPath, Astro.site)
+const socialImage =
+  canonical && Astro.site
+    ? new URL(
+        (await getImage({ src: logo, width: 1200, format: 'jpeg' })).src,
+        Astro.site,
+      ).href
+    : undefined
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <meta
+      name="robots"
+      content={
+        seo && canIndex(Astro.site) ? 'index, follow' : 'noindex, follow'
+      }
+    />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {seo && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:site_name" content={company.name} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={seo.description} />
+        {canonical && <meta property="og:url" content={canonical} />}
+        {socialImage && <meta property="og:image" content={socialImage} />}
+        {socialImage && <meta property="og:image:alt" content={company.name} />}
+        <meta
+          name="twitter:card"
+          content={socialImage ? 'summary_large_image' : 'summary'}
+        />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={seo.description} />
+        {socialImage && <meta name="twitter:image" content={socialImage} />}
+      </>
+    )}
+    {graph && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')}
+      />
+    )}
+  </head>
+  <body class="bg-foco-white text-foco-navy">
+    <p class="bg-foco-navy px-4 py-2 text-center text-sm text-white">
+      Demonstração de portfólio. Dados ilustrativos e links de atendimento
+      inativos.
+    </p>
+    <a
+      tabindex="0"
+      href="#conteudo"
+      class="skip-link sr-only focus:not-sr-only"
+    >
+      Ir para o conteúdo
+    </a>
+    <header class="site-header">
+      <nav aria-label="Navegação principal" class="site-shell site-nav">
+        <a tabindex="0" class="site-brand" href="/" aria-label={company.name}>
+          <svg width="0" height="0" class="absolute" aria-hidden="true">
+            <filter id="site-logo-cutout" color-interpolation-filters="sRGB">
+              <!-- The navy background has a lower blue value than the blue and white artwork. -->
+              <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 2.65 0 -0.93" />
+            </filter>
+          </svg>
+          <Image
+            src={logo}
+            alt=""
+            width={400}
+            format="webp"
+            loading="eager"
+            style="filter: url(#site-logo-cutout)"
+          />
+        </a>
+        <NavigationLinks {currentPath} />
+        <div class="site-nav-actions">
+          <a
+            tabindex="0"
+            class="site-button site-button-outline site-nav-network"
+            href={company.facebookUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            <HomeIcon name="facebook" /> <span>Facebook</span>
+          </a>
+          <a
+            tabindex="0"
+            class="site-button site-button-outline site-nav-network"
+            href={company.instagramUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            <HomeIcon name="instagram" /> <span>Instagram</span>
+          </a>
+          <a
+            tabindex="0"
+            class="site-button site-button-whatsapp"
+            href="/contato#whatsapp"
+          >
+            <HomeIcon name="whatsapp" /> WhatsApp
+          </a>
+        </div>
+        <details class="site-mobile-nav">
+          <summary>Menu</summary>
+          <NavigationLinks {currentPath} />
+        </details>
+      </nav>
+    </header>
+    <main id="conteudo" tabindex="-1" class:list={{ 'site-main': !home }}>
+      {home ? (
+        <slot />
+      ) : (
+        <>
+          <div class="site-intro">
+            <div class="site-content site-intro-layout">
+              <div class="site-intro-copy">
+                <h1>{heading}</h1>
+                {intro && <p>{intro}</p>}
+              </div>
+              {introIcon && (
+                <div class="site-intro-art" aria-hidden="true">
+                  <span class="site-intro-icon">
+                    <HomeIcon name={introIcon} />
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+          <div class="site-interior">
+            <div class="site-content site-stack">
+              <slot />
+            </div>
+          </div>
+        </>
+      )}
+    </main>
+    <footer class="site-footer">
+      <div class="site-shell">
+        <p class="site-footer-copyright">
+          <strong>© {company.name}</strong>
+          <span>Todos os direitos reservados.</span>
+        </p>
+        <a tabindex="0" href="/contato">
+          Canais de atendimento
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

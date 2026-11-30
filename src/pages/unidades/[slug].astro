@@ -1,0 +1,100 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { Image } from 'astro:assets'
+import BusinessHours from '../../components/BusinessHours.astro'
+import HomeIcon from '../../components/HomeIcon.astro'
+import UnitAddress from '../../components/UnitAddress.astro'
+import UnitContact from '../../components/UnitContact.astro'
+import { company } from '../../data/company'
+import { services } from '../../data/services'
+import { unitPhotos } from '../../data/unit-photos'
+import { units } from '../../data/units'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import type { Unit } from '../../types/business'
+
+export const getStaticPaths = (() =>
+  units.map((unit) => ({
+    params: { slug: unit.slug },
+    props: { unit },
+  }))) satisfies GetStaticPaths
+
+interface Props {
+  unit: Unit
+}
+
+const { unit } = Astro.props
+const photos = unitPhotos[unit.slug] ?? []
+---
+
+<BaseLayout
+  heading={`Unidade ${unit.city}`}
+  introIcon="pin"
+  intro={`${company.name} — Unidade ${unit.city}`}
+>
+  <p>
+    <a tabindex="0" href="/unidades">
+      Voltar para unidades
+    </a>
+  </p>
+
+  <div class="site-columns">
+    <section class="site-panel space-y-4" aria-labelledby="localizacao">
+      <h2 id="localizacao">Endereço e contato</h2>
+      <UnitAddress {unit} />
+      <p>CNPJ {unit.cnpj}</p>
+      <UnitContact {unit} />
+    </section>
+    <div class="site-panel">
+      <BusinessHours />
+    </div>
+  </div>
+
+  {photos.length > 0 && (
+    <section class="site-panel" aria-labelledby="fotos-da-unidade">
+      <h2 id="fotos-da-unidade">Fotos da unidade</h2>
+      <ul class="mt-4 grid gap-4 md:grid-cols-3">
+        {photos.map(({ src, alt, caption }) => (
+          <li>
+            <figure class="overflow-hidden rounded-lg border border-slate-200">
+              <Image
+                {src}
+                {alt}
+                widths={[280, 400, src.width].filter(
+                  (width) => width <= src.width,
+                )}
+                sizes="(max-width: 767px) 85vw, (max-width: 1280px) 29vw, 370px"
+                format="webp"
+                class="aspect-[4/3] w-full bg-foco-light object-contain"
+              />
+              <figcaption class="px-3 py-2 text-sm font-medium">
+                {caption}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="site-panel" aria-labelledby="servicos-da-unidade">
+    <h2 id="servicos-da-unidade">Serviços disponíveis nesta unidade</h2>
+    <ul class="site-unit-service-grid mt-5">
+      {services.map((service) => (
+        <li>
+          <a
+            tabindex="0"
+            href={`/servicos#${service.slug}`}
+            class="site-unit-service"
+          >
+            <span class="service-icon">
+              <HomeIcon name={service.icon} />
+            </span>
+            <h3>{service.name}</h3>
+            <p>{service.purpose}</p>
+            <span class="site-unit-service-cta">Ver detalhes</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

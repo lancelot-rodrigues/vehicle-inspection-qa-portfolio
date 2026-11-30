@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets'
+import hero from '../assets/home/hero.webp'
+import BusinessHours from '../components/BusinessHours.astro'
+import HomeIcon from '../components/HomeIcon.astro'
+import HomeUnitCard from '../components/HomeUnitCard.astro'
+import { company } from '../data/company'
+import { safetyInspection } from '../data/safety-inspection'
+import { services } from '../data/services'
+import { unitPhotos } from '../data/unit-photos'
+import { units } from '../data/units'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import '../styles/home.css'
+
+const emphasisAt = company.slogan.lastIndexOf(' ')
+---
+
+<BaseLayout heading={company.name} home>
+  <section class="home-hero" aria-labelledby="home-heading">
+    <Image
+      class="home-hero-image"
+      src={hero}
+      alt=""
+      widths={[640, 960, 1280, 1600, 2172]}
+      sizes="100vw"
+      format="webp"
+      priority
+    />
+    <span class="home-reticle" aria-hidden="true"></span>
+    <div class="site-shell home-hero-content">
+      <p class="home-eyebrow">Vistoria veicular</p>
+      <h1 id="home-heading">
+        {company.slogan.slice(0, emphasisAt)}{' '}
+        <span>{company.slogan.slice(emphasisAt + 1)}</span>
+      </h1>
+      <p class="home-hero-description">
+        Vistorias e pesquisa veicular para regularizar, negociar ou conhecer
+        melhor o seu veículo.
+      </p>
+      <div class="home-hero-actions">
+        <a
+          tabindex="0"
+          href="/contato#whatsapp"
+          class="site-button site-button-blue"
+        >
+          <HomeIcon name="whatsapp" />
+          Fale pelo WhatsApp
+        </a>
+        <a
+          tabindex="0"
+          href="/servicos"
+          class="site-button site-button-outline"
+        >
+          Conheça nossos serviços
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {safetyInspection.notice.enabled && (
+    <aside class="home-payment-notice" aria-labelledby="aviso-pagamento">
+      <div class="site-shell home-payment-notice-content">
+        <HomeIcon name="shield" />
+        <div>
+          <h2 id="aviso-pagamento">
+            Pagamento da Vistoria de Segurança Veicular
+          </h2>
+          <p>
+            A partir de{' '}
+            <time datetime={safetyInspection.notice.startsOn}>
+              {safetyInspection.notice.dateLabel}
+            </time>
+            , pague antecipadamente pelo portal oficial do Detran-SP e obtenha o
+            token antes de ir à Via Exemplo.
+          </p>
+        </div>
+        <a
+          tabindex="0"
+          href={safetyInspection.paymentPath}
+          class="site-button site-button-secondary"
+        >
+          Ver instruções de pagamento
+        </a>
+      </div>
+    </aside>
+  )}
+
+  <section class="home-services" aria-labelledby="home-servicos">
+    <div class="site-shell">
+      <h2 class="home-eyebrow" id="home-servicos">
+        Nossos serviços
+      </h2>
+      <ul class="home-service-grid">
+        {services.map((service) => (
+          <li class="home-service-card">
+            <span class="service-icon">
+              <HomeIcon name={service.icon} />
+            </span>
+            <div class="home-service-content">
+              <h3>
+                <a
+                  tabindex="0"
+                  class="home-service-link"
+                  href={`/servicos#${service.slug}`}
+                >
+                  {service.name}
+                </a>
+              </h3>
+              <p class="home-service-description">
+                {'summary' in service ? service.summary : service.description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="home-units" aria-labelledby="home-unidades">
+    <div class="site-shell home-units-layout">
+      <div class="home-units-intro">
+        <p class="home-eyebrow">Nossas unidades</p>
+        <h2 id="home-unidades">
+          Encontre a Via Exemplo <span>mais perto de você.</span>
+        </h2>
+        <p>Escolha a unidade mais conveniente para o seu atendimento.</p>
+      </div>
+      <div class="home-unit-grid">
+        {units.map((unit) => (
+          <HomeUnitCard unit={unit} photo={unitPhotos[unit.slug]?.[0]} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="home-information">
+    <div class="site-shell home-information-grid">
+      <div class="home-information-item">
+        <HomeIcon name="clock" />
+        <BusinessHours />
+      </div>
+      <section class="home-information-item" aria-labelledby="home-atendimento">
+        <HomeIcon name="people" />
+        <div>
+          <h2 id="home-atendimento">Atendimento especializado</h2>
+          <p>Fale com a equipe da unidade de sua preferência pelo WhatsApp.</p>
+        </div>
+      </section>
+      <section class="home-information-item" aria-labelledby="home-confianca">
+        <HomeIcon name="shield" />
+        <div>
+          <h2 id="home-confianca">Confiança e procedência</h2>
+          <p>
+            Conheça os serviços que ajudam você a tomar decisões sobre seu
+            veículo.
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

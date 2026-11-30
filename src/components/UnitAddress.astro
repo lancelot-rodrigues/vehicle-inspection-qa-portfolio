@@ -1,0 +1,20 @@
+---
+import type { Unit } from '../types/business'
+
+interface Props {
+  unit: Unit
+}
+
+const { unit } = Astro.props
+const { street, neighborhood, state, postalCode } = unit.address
+---
+
+<address class="not-italic">
+  {street}
+  <br />
+  {neighborhood}
+  <br />
+  {unit.city} – {state}
+  <br />
+  CEP {postalCode}
+</address>

@@ -1,0 +1,16 @@
+---
+import { safetyInspection } from '../data/safety-inspection'
+---
+
+<ul class="inspection-documents">
+  {safetyInspection.documents.map((document) => (
+    <li>{document}</li>
+  ))}
+</ul>
+<p>{safetyInspection.tokenPresentation}</p>
+<p>
+  <a tabindex="0" href="/contato#whatsapp">
+    Fale com a equipe da unidade
+  </a>{' '}
+  se houver alguma particularidade no veículo ou no procedimento.
+</p>

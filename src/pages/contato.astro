@@ -1,0 +1,80 @@
+---
+import BusinessHours from '../components/BusinessHours.astro'
+import HomeIcon from '../components/HomeIcon.astro'
+import UnitAddress from '../components/UnitAddress.astro'
+import UnitContact from '../components/UnitContact.astro'
+import { company } from '../data/company'
+import { units } from '../data/units'
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const socialProfiles = [
+  {
+    icon: 'facebook',
+    name: 'Facebook',
+    url: company.facebookUrl,
+    description: 'Acompanhe as novidades da Via Exemplo.',
+    linkText: 'Página oficial da Via Exemplo',
+  },
+  {
+    icon: 'instagram',
+    name: 'Instagram',
+    url: company.instagramUrl,
+    description: 'Acompanhe as publicações da Via Exemplo.',
+    linkText: 'Ver perfil',
+  },
+] as const
+---
+
+<BaseLayout
+  heading="Contato"
+  introIcon="whatsapp"
+  intro="Escolha a unidade com que deseja falar pelo WhatsApp ou consulte as informações para a sua visita."
+>
+  <section
+    id="whatsapp"
+    class="anchor-highlight"
+    tabindex="-1"
+    aria-labelledby="escolha-unidade"
+  >
+    <h2 id="escolha-unidade" class="contact-picker-heading">
+      <span class="contact-picker-icon">
+        <HomeIcon name="whatsapp" />
+      </span>
+      Escolha uma unidade
+    </h2>
+    <ul class="site-columns mt-4">
+      {units.map((unit) => (
+        <li class="site-panel space-y-4">
+          <h3>{unit.city}</h3>
+          <UnitAddress {unit} />
+          <UnitContact {unit} />
+        </li>
+      ))}
+    </ul>
+  </section>
+  <div class="site-columns contact-info-grid">
+    <div class="site-panel">
+      <BusinessHours />
+    </div>
+    {socialProfiles.map(({ icon, name, url, description, linkText }) => (
+      <section class="site-panel site-social-panel" aria-labelledby={icon}>
+        <div class="site-social-heading">
+          <span class="service-icon">
+            <HomeIcon name={icon} />
+          </span>
+          <h2 id={icon}>{name}</h2>
+        </div>
+        <p>{description}</p>
+        <a
+          tabindex="0"
+          href={url}
+          target="_blank"
+          rel="noopener"
+          class="site-button site-button-secondary"
+        >
+          {linkText}
+        </a>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

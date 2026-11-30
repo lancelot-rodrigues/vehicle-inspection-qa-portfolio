@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets'
+import { company } from '../data/company'
+import { unitPhotos } from '../data/unit-photos'
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const photo = unitPhotos['vila-norte']?.[1]
+---
+
+<BaseLayout
+  heading="Sobre a Via Exemplo"
+  introIcon="people"
+  intro="Vistoria veicular na Grande São Paulo, com unidades em Vila Norte e Vila Sul."
+>
+  <section class="site-columns" aria-labelledby="nossa-historia">
+    <div class="site-panel space-y-4">
+      <h2 id="nossa-historia">Nossa história</h2>
+      {company.about.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+      <div class="site-actions pt-2">
+        <a tabindex="0" class="site-button site-button-blue" href="/unidades">
+          Conheça as unidades
+        </a>
+        <a
+          tabindex="0"
+          class="site-button site-button-secondary"
+          href="/contato#whatsapp"
+        >
+          Entre em contato
+        </a>
+      </div>
+    </div>
+    {photo && (
+      <figure class="site-panel self-start">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          widths={[320, 480, photo.src.width]}
+          sizes="(max-width: 672px) 85vw, (max-width: 1280px) 43vw, 540px"
+          format="webp"
+          class="w-full rounded-lg"
+        />
+        <figcaption class="mt-3 text-sm">
+          Sala de espera da unidade de Vila Norte
+        </figcaption>
+      </figure>
+    )}
+  </section>
+</BaseLayout>

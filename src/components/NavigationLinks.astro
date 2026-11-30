@@ -1,0 +1,35 @@
+---
+interface Props {
+  currentPath: string
+}
+
+const { currentPath } = Astro.props
+const navigation = [
+  { href: '/', label: 'Início' },
+  { href: '/servicos', label: 'Serviços' },
+  { href: '/unidades', label: 'Unidades' },
+  { href: '/sobre', label: 'Sobre a Via Exemplo' },
+  { href: '/duvidas-frequentes', label: 'Dúvidas frequentes' },
+  { href: '/contato', label: 'Contato' },
+]
+---
+
+<ul class="site-nav-links">
+  {navigation.map(({ href, label }) => (
+    <li>
+      <a
+        tabindex="0"
+        href={href}
+        aria-current={
+          currentPath === href
+            ? 'page'
+            : href !== '/' && currentPath.startsWith(href + '/')
+              ? 'location'
+              : undefined
+        }
+      >
+        {label}
+      </a>
+    </li>
+  ))}
+</ul>

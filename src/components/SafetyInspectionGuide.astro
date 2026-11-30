@@ -1,0 +1,82 @@
+---
+import HomeIcon from './HomeIcon.astro'
+import InspectionDocuments from './InspectionDocuments.astro'
+import { detranPaymentGuide, safetyInspection } from '../data/safety-inspection'
+---
+
+<section
+  class="site-stack inspection-guide"
+  aria-labelledby="orientacoes-vistoria"
+>
+  <h2 id="orientacoes-vistoria">
+    Orientações para a Vistoria de Segurança Veicular
+  </h2>
+  <div class="site-columns inspection-guide-columns">
+    <section
+      class="site-panel inspection-panel"
+      aria-labelledby="documentos-vistoria"
+    >
+      <h3 id="documentos-vistoria">Documentos necessários</h3>
+      <InspectionDocuments />
+    </section>
+    <section
+      id={safetyInspection.paymentAnchor}
+      class="site-panel inspection-panel anchor-highlight"
+      tabindex="-1"
+      aria-labelledby="como-pagar-vistoria"
+    >
+      <h3 id="como-pagar-vistoria">Como pagar e obter o token</h3>
+      <p>
+        Na Via Exemplo, o novo fluxo passa a valer em{' '}
+        <time datetime={safetyInspection.notice.startsOn}>
+          {safetyInspection.notice.dateLabel}
+        </time>
+        .
+      </p>
+      <ol class="inspection-payment-steps">
+        {safetyInspection.steps.map((step) => (
+          <li>{step}</li>
+        ))}
+        <li>{safetyInspection.tokenPresentation}</li>
+      </ol>
+      <p>
+        <strong>{safetyInspection.securityGuidance}</strong>
+      </p>
+      <div>
+        <a
+          tabindex="0"
+          href={detranPaymentGuide}
+          target="_blank"
+          rel="noopener"
+          class="site-button site-button-secondary"
+        >
+          Consultar o serviço oficial do Detran-SP
+        </a>
+      </div>
+    </section>
+  </div>
+  <section
+    id={safetyInspection.preparationAnchor}
+    class="site-panel inspection-panel anchor-highlight"
+    tabindex="-1"
+    aria-labelledby="itens-vistoria"
+  >
+    <h3 id="itens-vistoria">Prepare seu veículo para a vistoria</h3>
+    <p>
+      Veja exemplos de itens analisados. A conferência depende do veículo e do
+      procedimento aplicável. Estes exemplos não garantem a aprovação.
+    </p>
+    <ul class="inspection-item-grid">
+      {safetyInspection.preparation.map(({ title, description }) => (
+        <li>
+          <HomeIcon name="shield" />
+          <div>
+            <h4>{title}</h4>
+            <p>{description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p>{safetyInspection.records}</p>
+  </section>
+</section>

@@ -1,0 +1,24 @@
+---
+import { openingHours } from '../data/units'
+
+interface Props {
+  headingId?: string
+  level?: 'h2' | 'h3'
+}
+
+const { headingId = 'horarios', level: Heading = 'h2' } = Astro.props
+---
+
+<section aria-labelledby={headingId}>
+  <Heading id={headingId} class="text-xl font-semibold">
+    Horário de funcionamento
+  </Heading>
+  <dl class="mt-2 space-y-1">
+    {openingHours.map(({ day, hours }) => (
+      <div class="flex flex-wrap gap-x-2">
+        <dt class="font-medium">{day}</dt>
+        <dd>{hours}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

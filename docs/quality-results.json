@@ -1,0 +1,57 @@
+{
+  "completedAt": "2026-11-30T22:03:19.161Z",
+  "environment": {
+    "os": "win32",
+    "arch": "x64",
+    "node": "24.20.0",
+    "npm": "11.19.0",
+    "playwright": "1.65.1"
+  },
+  "playwright": {
+    "durationSeconds": 95,
+    "projects": {
+      "chromium": {
+        "passed": 38,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "firefox": {
+        "passed": 38,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "webkit": {
+        "passed": 38,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "mobile-chromium": {
+        "passed": 3,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "mobile-webkit": {
+        "passed": 3,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "total": {
+      "passed": 120,
+      "failed": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "axeScenariosPassed": 27
+  },
+  "staticOutput": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  }
+}

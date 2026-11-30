@@ -1,0 +1,163 @@
+---
+import InspectionDocuments from '../components/InspectionDocuments.astro'
+import ServicePrice from '../components/ServicePrice.astro'
+import { services } from '../data/services'
+import { safetyInspection } from '../data/safety-inspection'
+import { openingHours, units } from '../data/units'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { unitPath } from '../utils/unit-links'
+---
+
+<BaseLayout
+  heading="Dúvidas frequentes"
+  introIcon="help"
+  intro="Consulte informações sobre os serviços, horários e canais de atendimento da Via Exemplo."
+>
+  <div class="site-accordion">
+    <details>
+      <summary>Quais serviços a Via Exemplo oferece?</summary>
+      <div class="site-accordion-answer">
+        <ul>
+          {services.map((service) => (
+            <li>
+              <a tabindex="0" href={`/servicos#${service.slug}`}>
+                {service.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>Onde ficam as unidades?</summary>
+      <div class="site-accordion-answer">
+        <ul>
+          {units.map((unit) => (
+            <li>
+              <a tabindex="0" href={unitPath(unit)}>
+                {unit.city}
+              </a>{' '}
+              — {unit.address.street}, {unit.address.neighborhood}.
+            </li>
+          ))}
+        </ul>
+        <p class="mt-2">
+          Consulte o endereço completo e a localização na página da unidade.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Quais são os horários de funcionamento?</summary>
+      <div class="site-accordion-answer">
+        <p class="mb-2">As duas unidades seguem o mesmo horário.</p>
+        <dl class="space-y-1">
+          {openingHours.map(({ day, hours }) => (
+            <div class="flex flex-wrap gap-x-2">
+              <dt class="font-semibold">{day}</dt>
+              <dd>{hours}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </details>
+    <details>
+      <summary>As duas unidades oferecem os mesmos serviços?</summary>
+      <p class="site-accordion-answer">
+        Sim. Vila Norte e Vila Sul oferecem os três serviços da Via Exemplo.
+        <a tabindex="0" href="/unidades">
+          Consulte as unidades
+        </a>{' '}
+        para escolher onde ser atendido.
+      </p>
+    </details>
+    <details>
+      <summary>
+        Qual a diferença entre a vistoria cautelar e a pesquisa veicular?
+      </summary>
+      <div class="site-accordion-answer space-y-2">
+        {services
+          .filter(
+            (service) =>
+              service.slug === 'vistoria-cautelar' ||
+              service.slug === 'pesquisa-veicular',
+          )
+          .map((service) => (
+            <p>
+              <strong>{service.name}.</strong> {service.description}
+            </p>
+          ))}
+      </div>
+    </details>
+    <details>
+      <summary>Como entrar em contato com cada unidade?</summary>
+      <p class="site-accordion-answer">
+        <a tabindex="0" href="/contato#whatsapp">
+          Escolha uma unidade para falar pelo WhatsApp
+        </a>
+        . O contato de cada unidade é independente.
+      </p>
+    </details>
+    <details>
+      <summary>
+        Quais documentos preciso levar para a Vistoria de Segurança Veicular?
+      </summary>
+      <div class="site-accordion-answer space-y-3">
+        <InspectionDocuments />
+      </div>
+    </details>
+    {services.map((service) => (
+      <details>
+        <summary>Quanto custa a {service.name}?</summary>
+        <div class="site-accordion-answer">
+          <ServicePrice price={service.commercial} />
+        </div>
+      </details>
+    ))}
+    <details>
+      <summary>
+        Como pago a Vistoria de Segurança Veicular e obtenho o token?
+      </summary>
+      <div class="site-accordion-answer space-y-2">
+        <p>
+          {safetyInspection.securityGuidance} O pagamento é antecipado e feito
+          via {safetyInspection.paymentMethod}.
+        </p>
+        <p>{safetyInspection.tokenDescription}</p>
+        <p>
+          <a tabindex="0" href={safetyInspection.paymentPath}>
+            Veja as etapas de pagamento
+          </a>
+          .
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Posso enviar o token da vistoria pelo WhatsApp?</summary>
+      <div class="site-accordion-answer space-y-2">
+        <p>{safetyInspection.tokenPresentation}</p>
+        <p>
+          <a tabindex="0" href="/contato#whatsapp">
+            Escolha a unidade
+          </a>{' '}
+          para encaminhar o código.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Quais itens do veículo são analisados?</summary>
+      <div class="site-accordion-answer space-y-2">
+        <p>
+          Na Vistoria de Segurança Veicular, a equipe verifica itens como
+          iluminação, cintos, pneus e equipamentos obrigatórios, conforme o
+          veículo.
+        </p>
+        <p>
+          <a tabindex="0" href={safetyInspection.preparationPath}>
+            Veja como preparar o veículo
+          </a>
+          .
+        </p>
+      </div>
+    </details>
+  </div>
+</BaseLayout>
