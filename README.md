@@ -1,5 +1,7 @@
 # Vehicle Inspection Website | QA Automation Portfolio
 
+[![Quality checks](https://github.com/lancelot-rodrigues/vehicle-inspection-qa-portfolio/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/lancelot-rodrigues/vehicle-inspection-qa-portfolio/actions/workflows/quality.yml)
+
 A static institutional website and its automated quality suite, adapted from a real project for a Brazilian vehicle inspection business. The client site helps visitors compare inspection services, find a location, check hours and choose the right contact channel.
 
 **Production case study** · [Foco Vistoria Veicular](https://focovistoriaveicular.com.br/)
@@ -49,7 +51,7 @@ On a supported Linux runner, use `npx playwright install --with-deps` for browse
 
 The [quality report](docs/quality-report.md) separates results from the clean portfolio run and the production audits. It includes a Lighthouse comparison for Home and Services on desktop and mobile. Lighthouse and axe-core represent the tested conditions and complement manual accessibility verification.
 
-The [GitHub Actions workflow](.github/workflows/quality.yml) is configured to run on pushes and pull requests targeting `main`. The local test results are recorded above. The first hosted run is pending.
+The [GitHub Actions workflow](.github/workflows/quality.yml) runs on pushes to `main` and pull requests targeting it. The first hosted Ubuntu run passed all 120 Playwright tests and five static-output tests. [View the first hosted run](https://github.com/lancelot-rodrigues/vehicle-inspection-qa-portfolio/actions/runs/46525104912)
 
 ## Code and asset rights
 
